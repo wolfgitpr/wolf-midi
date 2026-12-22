@@ -8,6 +8,8 @@
 #include <string>
 #include <vector>
 
+#include "test_suites.h"
+
 #include <wolf-midi/MidiFile.h>
 
 namespace
@@ -71,8 +73,8 @@ namespace
     void buildSampleMidiFile(Midi::MidiFile &midi) {
         midi.setFileFormat(1);
         midi.setResolution(480);
-        midi.createTrack(); // track 0: meta events
-        midi.createTrack(); // track 1: channel events
+        midi.createTrack(); // Track 0: conductor and other meta events.
+        midi.createTrack(); // Track 1: channel events, lyrics and SysEx.
 
         midi.createTempoEvent(0, 0, 120.0f);
         midi.createTimeSignatureEvent(0, 0, 4, 4);
@@ -182,6 +184,7 @@ namespace
 
         midi.removeEvent(noteOn);
         check(midi.events().size() == 1, "removeEvent removes the event");
+        delete noteOn;
 
         check(midi.beatFromTick(960) == 2.0f, "beatFromTick converts ticks to beats");
         check(midi.tickFromBeat(1.5f) == 720, "tickFromBeat converts beats to ticks");
@@ -222,6 +225,12 @@ int main() {
     testStreamRoundTrip();
     testEventManagement();
     testOneTrackPerVoice();
+
+    MidiTest::Counters suiteCounters;
+    runSyntheticTests(suiteCounters);
+    runCorpusTests(suiteCounters);
+    g_checks += suiteCounters.checks;
+    g_failures += suiteCounters.failures;
 
     std::error_code ignored;
     std::filesystem::remove(midiPath, ignored);

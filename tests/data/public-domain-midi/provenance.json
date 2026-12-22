@@ -1,0 +1,614 @@
+{
+  "dataset": "@tactilegalactic/public-domain-midi",
+  "version": "1.0.0",
+  "repository": "https://github.com/tactilegalactic/public-domain-midi",
+  "tag": "v1.0.0",
+  "commit": "09b39605e6654f3e71756ce19c1b505d63f90054",
+  "license": "Each selected edition is Public Domain or CC0-1.0; see per-file provenance.",
+  "files": [
+    {
+      "id": "alle-meine-entchen",
+      "title": "Alle meine Entchen",
+      "composer": "Traditional German",
+      "categories": [
+        "nursery rhyme"
+      ],
+      "description": "German nursery song; melody.",
+      "file": "alle-meine-entchen.mid",
+      "provenance": {
+        "provider": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alle_Meine_Entchen.mid",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?title=File%3AAlle+Meine+Entchen.mid&oldid=880351648",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/Alle_Meine_Entchen.mid",
+        "retrievedAt": "2026-09-09T04:26:39+00:00",
+        "contributor": "Michael Brandtner (Discostu)",
+        "license": "Public Domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+        "licenseEvidence": "I, the copyright holder of this work, release this work into the public domain.",
+        "licenseScope": "The MIDI file page identifies the contributor’s own transcription or arrangement and applies PD-self to that contribution.",
+        "changes": "None; original downloaded bytes.",
+        "sha256": "9853977b278437b4f616b04b1534a0acab519a7de5fb9f171138e25066ca15c4",
+        "bytes": 470
+      }
+    },
+    {
+      "id": "bertini-etude-32-10",
+      "title": "Étude, Op. 32 No. 10 — Allegretto",
+      "composer": "Henri Bertini",
+      "categories": [
+        "classical piano"
+      ],
+      "description": "The tenth étude only; BecomingAfter’s piano MIDI.",
+      "file": "bertini-etude-32-10.mid",
+      "provenance": {
+        "provider": "IMSLP",
+        "sourceUrl": "https://imslp.org/wiki/24_Etudes,_Op.32_(Bertini,_Henri)",
+        "revisionUrl": "https://imslp.org/index.php?title=24+Etudes%2C+Op.32+%28Bertini%2C+Henri%29&oldid=4361738",
+        "sourceFilename": "PMLP20769-bertini-etude.mid",
+        "contributor": "BecomingAfter",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "licenseEvidence": "Copyright=Creative Commons Zero 1.0 (exact block naming this MIDI).",
+        "licenseScope": "The stated CC0 grant covers the contributor’s named MIDI edition; other editions on the same page have independent licenses.",
+        "sourceEdition": "The contributor’s exact MIDI block explicitly declares CC0. No particular printed source edition is identified in the MIDI block; no license is inferred from unrelated score files on the work page. The MIDI credits were inspected and contain no conflicting third-party arrangement or retained-rights notice.",
+        "retrievedAt": "2026-09-09T07:33:05+00:00",
+        "changes": "None; original downloaded MIDI bytes.",
+        "downloadUrl": "https://vmirror.imslp.org/files/imglnks/usimg/2/2f/IMSLP943454-PMLP20769-bertini-etude.mid",
+        "downloadMethod": "Original IMSLP public mirror; verified against primary file size and SHA-1.",
+        "publishedSha1": "6242dd1690c73a7585a4075bfddb21df47244654",
+        "sourceFileTimestamp": "2024-11-28T09:59:26Z",
+        "sha256": "1e80d0fa18710b7132dee186babcbe2c88a65779a520cdc130d732eba85baa8e",
+        "bytes": 4431,
+        "sourcePageSha256": "4a409bed3cf2e3abe9c54765314c0f301f0e88352519f629551c61a7140e0696",
+        "evidenceFile": "evidence/imslp-editions.json"
+      }
+    },
+    {
+      "id": "byrd-battell",
+      "title": "The Battell",
+      "composer": "William Byrd",
+      "categories": [
+        "classical piano"
+      ],
+      "description": "Keyboard battle piece from My Ladye Nevells Booke (1591); Daniel Newman’s MIDI.",
+      "file": "byrd-battell.mid",
+      "provenance": {
+        "provider": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Byrd_-_2._The_battell.mid",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?title=File%3AByrd+-+2.+The+battell.mid&oldid=881795432",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Byrd_-_2._The_battell.mid?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "retrievedAt": "2026-09-09T07:14:56+00:00",
+        "contributor": "Daniel Newman",
+        "license": "Public Domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+        "licenseEvidence": "I, the copyright holder of this work, release this work into the public domain.",
+        "licenseScope": "The MIDI file page identifies the contributor’s own transcription or arrangement and applies the named contributor’s public-domain dedication to that contribution.",
+        "changes": "None; original downloaded bytes.",
+        "sha256": "fe7a57556de9c740fdee2b73e52b2ba7130dcf1491a0e024432a9e15d7751c75",
+        "bytes": 46410,
+        "embeddedCreditReview": "The MIDI contains Copyright 2007 Daniel Newman. The file page explicitly identifies Newman as the creator and carries his PD-self dedication; the older creator credit is retained in the unchanged MIDI."
+      }
+    },
+    {
+      "id": "czerny-robert-diable-332",
+      "title": "Variations brillantes on Robert le diable, Op. 332",
+      "composer": "Carl Czerny",
+      "categories": [
+        "classical piano"
+      ],
+      "description": "Piano variations on themes from Meyerbeer’s opera.",
+      "file": "czerny-robert-diable-332.mid",
+      "provenance": {
+        "provider": "IMSLP / Hugging Face archive",
+        "sourceUrl": "https://imslp.org/wiki/Variations_brillantes_sur_%27Robert_le_diable%27,_Op.332_(Czerny,_Carl)",
+        "revisionUrl": "https://imslp.org/index.php?title=Variations+brillantes+sur+%27Robert+le+diable%27%2C+Op.332+%28Czerny%2C+Carl%29&oldid=4276009",
+        "sourceFilename": "PMLP821524-Czerny-Var_Robert_Le_Diable.mid",
+        "contributor": "Phil Bacon",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "licenseEvidence": "Copyright=Creative Commons Zero 1.0",
+        "licenseScope": "The exact synthesized/MIDI block names this file and applies the stated license to the contributor’s MIDI edition. The work page’s footer and other editions are not used as its license.",
+        "sourceEdition": "1834 first edition listed on the work page; Phil Bacon explicitly dedicates his MIDI with CC0.",
+        "retrievedAt": "2026-09-09T06:11:53+00:00",
+        "changes": "None; original MIDI bytes.",
+        "publishedSha1": "8163621ecc5e959f63e04808b25bead67a409977",
+        "sourceFileTimestamp": "2024-07-09T23:23:41Z",
+        "sourcePageSha256": "8f62ea56fd0ae68deb8fd94c1aa05c64c8078baab24a92c0667aaf35f9e9b635",
+        "evidenceFile": "evidence/imslp-editions.json",
+        "downloadUrl": "https://huggingface.co/datasets/TiMauzi/imslp-midi-cc0-1.0/resolve/703e983510885d9833dd1c534900e0eb258b69af/data/train-00000-of-00001.parquet",
+        "originalDownloadUrl": "https://imslp.org/images/2/2b/PMLP821524-Czerny-Var_Robert_Le_Diable.mid",
+        "archiveFile": "train-00000-of-00001.parquet",
+        "archiveRow": 438,
+        "archiveField": "midi (raw binary)",
+        "archiveSha256": "548d312b7781703ca8533e04300fa0bf028aab67914e21b92d853a89a899106e",
+        "archiveRevision": "703e983510885d9833dd1c534900e0eb258b69af",
+        "downloadMethod": "Unchanged raw MIDI bytes extracted from the named Parquet row; verified against IMSLP imageinfo. The dataset’s blanket CC0 label was not relied upon.",
+        "bytes": 107625,
+        "sha256": "7708a9e6ac23bef0ca2f90bd07ece6ca8fa85d5391f9d991fd0a4fed026840d5",
+        "contributorIdentitySourceUrl": "https://imslp.org/index.php?title=User:Ken3690&oldid=4326795",
+        "contributorIdentityEvidence": "The uploader’s public profile identifies Ken3690 as Phil Bacon, the credited MIDI creator."
+      }
+    },
+    {
+      "id": "dittrich-sakura",
+      "title": "Sakura — Cherry Blossoms",
+      "composer": "Traditional Japanese; arranged by Rudolf Dittrich",
+      "categories": [
+        "classical piano"
+      ],
+      "description": "Solo piano · Dittrich’s 1894 Japanese folk-song arrangement.",
+      "file": "dittrich-sakura.mid",
+      "provenance": {
+        "provider": "Daisyfield Music Archive",
+        "sourceUrl": "https://www.daisyfield.com/music/htm/japan/Sakura.htm",
+        "sourceVersion": "2006-09-24",
+        "downloadUrl": "https://www.daisyfield.com/music/jpm/mid/NGS04-Sakura-Piano.mid",
+        "retrievedAt": "2026-09-09T11:09:08+00:00",
+        "contributor": "Tom Potter",
+        "license": "Public Domain",
+        "licenseUrl": "https://www.daisyfield.com/music/jpm/pdf/NGS04-Sakura-Piano.pdf",
+        "licenseEvidence": "The linked score explicitly states that Tom Potter donates this transcription to the public domain. The Japanese music index independently confirms the donation and identifies the MIDI exports.",
+        "licenseScope": "The underlying historical edition and Potter’s own Finale transcription and MIDI export. The donation explicitly covers the Japanese collection, without claiming rights over other site sections.",
+        "changes": "None; unchanged MIDI downloaded from the contributor’s own archive.",
+        "sha256": "ece62568ad07c1c05f3775599bb0498aee4199d81c9897f010ff1065af457882",
+        "bytes": 7245,
+        "sourceEdition": "Rudolf Dittrich, Nippon Gakufu, Breitkopf & Härtel, Leipzig, 1894.",
+        "evidenceFile": "evidence/daisyfield-editions.json"
+      }
+    },
+    {
+      "id": "el-salvador-anthem",
+      "title": "Himno Nacional de El Salvador",
+      "composer": "Juan Aberle",
+      "categories": [
+        "national anthem"
+      ],
+      "description": "El Salvador · instrumental setting.",
+      "file": "el-salvador-anthem.mid",
+      "provenance": {
+        "provider": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Himno_de_el_salvador.mid",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?title=File%3AHimno+de+el+salvador.mid&oldid=450808652",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Himno_de_el_salvador.mid",
+        "retrievedAt": "2026-09-09T04:26:43+00:00",
+        "contributor": "Pabloqp",
+        "license": "Public Domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+        "licenseEvidence": "I, the copyright holder of this work, release this work into the public domain.",
+        "licenseScope": "The MIDI file page identifies the contributor’s own transcription or arrangement and applies PD-self to that contribution.",
+        "changes": "None; original downloaded bytes.",
+        "sha256": "7e1bf3fd922c08e9cc7229a310b4b7b152150174288d586361fb0c1eea017e14",
+        "bytes": 47371
+      }
+    },
+    {
+      "id": "entertainer-live",
+      "title": "The Entertainer — live piano MIDI",
+      "composer": "Scott Joplin",
+      "categories": [
+        "classical piano"
+      ],
+      "description": "Live piano performance recorded without a metronome by IE in 2007, using Mutopia’s public-domain edition.",
+      "file": "entertainer-live.mid",
+      "provenance": {
+        "provider": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Entertainer_-_Scott_Joplin.mid",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?title=File%3AThe+Entertainer+-+Scott+Joplin.mid&oldid=635811906",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/The_Entertainer_-_Scott_Joplin.mid?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "retrievedAt": "2026-09-09T07:24:44+00:00",
+        "contributor": "IE (English Wikipedia)",
+        "license": "Public Domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+        "licenseEvidence": "I, the copyright holder of this work, release this work into the public domain.",
+        "licenseScope": "The MIDI file page identifies the contributor’s own transcription or arrangement and applies the named contributor’s public-domain dedication to that contribution.",
+        "changes": "None; original downloaded bytes.",
+        "sha256": "ec0801cdc7274f71d9ec57ae6930f139183348219c198dc7587f61cc928aa2e2",
+        "bytes": 18077,
+        "sourceEditionUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=263"
+      }
+    },
+    {
+      "id": "happy-birthday-acheson",
+      "title": "Happy Birthday — First Piano Melody",
+      "composer": "Mildred J. Hill",
+      "categories": [
+        "nursery rhyme"
+      ],
+      "description": "Hannah Acheson’s very easy middle-C setting.",
+      "file": "happy-birthday-acheson.mid",
+      "provenance": {
+        "provider": "MuseScore contributor / PDMX v9",
+        "sourceUrl": "https://musescore.com/user/28625575/scores/5986972",
+        "sourceVersion": "MuseScore score 5986972, revision 9983581; PDMX v9 (2025-06-01)",
+        "downloadUrl": "https://zenodo.org/records/15571083/files/mid.tar.gz?download=1",
+        "retrievedAt": "2026-09-09T10:25:10+00:00",
+        "contributor": "Hannah Acheson",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "licenseEvidence": "The identified archived score edition explicitly declares CC0-1.0. The live score page confirms the same label.",
+        "licenseScope": "The contributor’s score edition is identified by its archived source filename and mechanically exported to this MIDI by PDMX. Dataset compilation rights are separate. Nonempty internal rights fields are preserved and reviewed against the same identified edition.",
+        "changes": "None; unchanged MIDI member extracted from the PDMX v9 download.",
+        "sha256": "05af8cd14738b55b3716a4ffbec30e432999dad592a43a1ab56c4c19f55cfc9a",
+        "bytes": 306,
+        "archive": {
+          "memberPath": "mid/3/20/QmdF8xc5NTBYCBQnaXBcd2NGpcyx5gjoA3UbkGjkZz7pUp.mid",
+          "metadataDownloadUrl": "https://zenodo.org/records/15571083/files/metadata.tar.gz?download=1",
+          "metadataMemberPath": "metadata/3/5986972.json",
+          "metadataSha256": "a110f58761934c4ea5989898d15f2af5acde860686b7270e62862911a0d63195",
+          "licenseConflict": false
+        },
+        "editionCredits": "Thumbs share middle C for this simple arrangement of \"Happy Birthday.\" Most students will prefer a dotted rhythm to the eighth notes, which is totally fine.",
+        "sourceEdition": "The contributor describes this simple arrangement for beginning students with both thumbs sharing middle C. It is a single melodic line distributed between the hands, with straight eighth-note pickup rhythm. No separate arranger is named; the unchanged MIDI contains no embedded lyrics.",
+        "evidenceFile": "evidence/pdmx-v9.json",
+        "liveSourceCheckedAt": "2026-09-09T10:25:10+00:00",
+        "liveSourceStatus": "CC0 confirmed",
+        "liveLicenseCheckedAt": "2026-09-09T10:25:10+00:00"
+      }
+    },
+    {
+      "id": "kocka-leze-dirou",
+      "title": "Kočka leze dírou",
+      "composer": "Traditional Czech",
+      "categories": [
+        "nursery rhyme"
+      ],
+      "description": "Czech nursery song; melody with repeats.",
+      "file": "kocka-leze-dirou.mid",
+      "provenance": {
+        "provider": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko%C4%8Dka-leze-d%C3%ADrou.mid",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?title=File%3AKo%C4%8Dka-leze-d%C3%ADrou.mid&oldid=1125753259",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/88/Ko%C4%8Dka-leze-d%C3%ADrou.mid",
+        "retrievedAt": "2026-09-09T04:26:41+00:00",
+        "contributor": "Petr Kadlec (Mormegil)",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "licenseEvidence": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+        "licenseScope": "The MIDI file page identifies the contributor’s own transcription or arrangement and applies CC0 to that contribution; this is separate from the Commons metadata footer.",
+        "changes": "None; original downloaded bytes.",
+        "sha256": "1779d1e4fa64d1eb0606d8a3461ec3fd0e04bd830caa9a7e1a633a0b9f1263df",
+        "bytes": 402,
+        "categorySourceUrl": "https://eshop.ceskatelevize.cz/pisnicky-doktora-noticky/"
+      }
+    },
+    {
+      "id": "la-caroline",
+      "title": "La Caroline",
+      "composer": "Carl Philipp Emanuel Bach",
+      "categories": [
+        "classical piano"
+      ],
+      "description": "Keyboard miniature; MIDI sequence by Gal Koren.",
+      "file": "la-caroline.mid",
+      "provenance": {
+        "provider": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:LaCarolineGalKoren.mid",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?title=File%3ALaCarolineGalKoren.mid&oldid=636074434",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/LaCarolineGalKoren.mid?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "retrievedAt": "2026-09-09T07:25:45+00:00",
+        "contributor": "Gal Koren",
+        "license": "Public Domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+        "licenseEvidence": "I, the copyright holder of this work, release this work into the public domain.",
+        "licenseScope": "The MIDI file page identifies the contributor’s own transcription or arrangement and applies the named contributor’s public-domain dedication to that contribution.",
+        "changes": "None; original downloaded bytes.",
+        "sha256": "4a307396e798d0ef472643589b0f20f21801478c702648acb45a6e802eafe0c7",
+        "bytes": 6761
+      }
+    },
+    {
+      "id": "marseillaise",
+      "title": "La Marseillaise",
+      "composer": "Claude Joseph Rouget de Lisle",
+      "categories": [
+        "national anthem",
+        "fight song"
+      ],
+      "description": "France’s national anthem · also the Brisbane Lions / Fitzroy fight-song tune.",
+      "file": "marseillaise.mid",
+      "provenance": {
+        "provider": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Allons,_enfants_de_la_patrie.mid",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?title=File:Allons,_enfants_de_la_patrie.mid&oldid=1039388572",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Allons%2C_enfants_de_la_patrie.mid",
+        "retrievedAt": "2026-09-09T02:45:24+00:00",
+        "contributor": "Peter Gerloff (Rabanus Flavus)",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "licenseEvidence": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication.",
+        "licenseScope": "The file page identifies the setting and sound file as the contributor’s own work and applies CC0 to this MIDI.",
+        "changes": "None; original downloaded bytes.",
+        "sha256": "661bbe8ef72baa6f5029bac52a241d8e90ede9d71c71112e8ac7dc477931b0b7",
+        "bytes": 8402,
+        "categorySourceUrl": "https://www.lions.com.au/news/388921/origins-of-our-club-song",
+        "categoryEvidence": "The Brisbane Lions’ own history confirms that Fitzroy adopted La Marseillaise in 1952 and the merged club retained the tune. This file is the independent anthem setting credited here, not Bill Stephen’s later team lyrics or a club recording."
+      }
+    },
+    {
+      "id": "mary-lamb-bandgeek",
+      "title": "Mary Had a Little Lamb — Beginner Piano",
+      "composer": "Traditional",
+      "categories": [
+        "nursery rhyme"
+      ],
+      "description": "Single-line beginner setting · bandgeek_22.",
+      "file": "mary-lamb-bandgeek.mid",
+      "provenance": {
+        "provider": "MuseScore contributor / PDMX v9",
+        "sourceUrl": "https://musescore.com/user/14281501/scores/3336361",
+        "sourceVersion": "MuseScore score 3336361, revision 5417271; PDMX v9 (2025-06-01)",
+        "downloadUrl": "https://zenodo.org/records/15571083/files/mid.tar.gz?download=1",
+        "retrievedAt": "2026-09-09T09:23:49+00:00",
+        "contributor": "bandgeek_22",
+        "license": "Public Domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "licenseEvidence": "The individual edition explicitly displays the Public Domain Mark in both archived metadata and the checked live score page. This is not represented as CC0.",
+        "licenseScope": "The contributor’s score edition is identified by its archived source filename and mechanically exported to this MIDI by PDMX. Dataset compilation rights are separate. No conflicting internal copyright declaration was found.",
+        "changes": "None; unchanged MIDI member extracted from the PDMX v9 download.",
+        "sha256": "ef4dfd28174bb232aa4d8750ac4e64f8f8282aeec12d2856978f4307992ef2e5",
+        "bytes": 286,
+        "archive": {
+          "memberPath": "mid/15/2/QmX3wHfaKSvRfGpfG8BBeid7EroqxUitY4G4Yr6cAGj6cn.mid",
+          "metadataDownloadUrl": "https://zenodo.org/records/15571083/files/metadata.tar.gz?download=1",
+          "metadataMemberPath": "metadata/9/3336361.json",
+          "metadataSha256": "a300641ac43a4bd09288154ff6bf5c3a313b4543fb3b32d3abacc660e6fb39c2",
+          "licenseConflict": false
+        },
+        "editionCredits": "Beginner arrangement of Mary Had a Little Lamb for piano solo. Hope you enjoy!",
+        "sourceEdition": "The contributor explicitly calls this a beginner piano arrangement. The generic Composer and Title placeholders in internal metadata are preserved in the evidence, not used as actual names. The downloaded MIDI contains no embedded lyrics.",
+        "evidenceFile": "evidence/pdmx-v9.json",
+        "liveSourceCheckedAt": "2026-09-09T09:23:49+00:00",
+        "liveLicenseCheckedAt": "2026-09-09T09:23:49+00:00",
+        "liveSourceStatus": "Public Domain Mark confirmed"
+      }
+    },
+    {
+      "id": "mutopia-459-1",
+      "title": "Hallelujah Chorus — Messiah, HWV 56",
+      "composer": "G. F. Handel",
+      "categories": [
+        "classical orchestra"
+      ],
+      "description": "Complete ensemble for this movement or number, played with piano sound.",
+      "file": "mutopia-459-1.mid",
+      "provenance": {
+        "provider": "Mutopia Project",
+        "sourceUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=459",
+        "sourceVersion": "Mutopia-2015/01/17-459",
+        "downloadUrl": "https://www.mutopiaproject.org/ftp/HandelGF/hallelujah/hallelujah-mids.zip",
+        "retrievedAt": "2026-09-09T04:41:34+00:00",
+        "contributor": "Joshua Koo",
+        "license": "Public Domain",
+        "licenseUrl": "https://www.mutopiaproject.org/legal.html#publicdomain",
+        "licenseEvidence": "Edition page: Copyright — Public Domain. Mutopia policy: The contributor of this music has dedicated their contribution into the public domain.",
+        "licenseScope": "The individual edition page links the MIDI archive and applies Mutopia’s contributor public-domain dedication to this edition and its MIDI exports. Full-score members are selected; isolated instrumental practice parts are omitted.",
+        "sourceEdition": "Unknown",
+        "changes": "None; unchanged MIDI member extracted from the downloaded ZIP archive.",
+        "sha256": "d7a59451ba87bf138d0a6d5be589db9f07c0a9268361d91c9033a136d181c1a5",
+        "bytes": 66481,
+        "archive": {
+          "memberPath": "combined-score.mid",
+          "bytes": 19280,
+          "sha256": "74bf4f72e3c534d3cea991885106a829c0bb38e362f13432e24b85a7981277d3"
+        }
+      }
+    },
+    {
+      "id": "openscore-4836123",
+      "title": "Symphony No. 9, Op. 125 — movement III",
+      "composer": "Ludwig van Beethoven",
+      "categories": [
+        "classical orchestra"
+      ],
+      "description": "Orchestral movement; OpenScore transcription by violin-altair.",
+      "file": "openscore-4836123.mid",
+      "provenance": {
+        "provider": "MuseScore contributor / PDMX v9",
+        "sourceUrl": "https://musescore.com/openscore-transcriptions/scores/4836123",
+        "sourceVersion": "MuseScore score 4836123, revision 9282124; PDMX v9 (2025-06-01)",
+        "downloadUrl": "https://zenodo.org/records/15571083/files/mid.tar.gz?download=1",
+        "retrievedAt": "2026-09-09T08:21:50+00:00",
+        "contributor": "OpenScore Transcriptions",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "licenseEvidence": "Individual score edition explicitly CC0 in the archived metadata. The original PDMX license_conflict=True flag is retained and resolved in archive.licenseConflictReview.",
+        "licenseScope": "The contributor’s CC0 score edition is mapped to this MIDI by PDMX and mechanically exported with MuseScore 3.6.2. The dataset compilation license is separate. The internal declaration is checked against the same identified source filename; it is not inferred from OpenScore branding.",
+        "changes": "None; unchanged MIDI member extracted from the PDMX v9 download.",
+        "sha256": "10b84df401dfa77728332f5c0a6b228f2ee83187a0f5d4406915a9a7294c731b",
+        "bytes": 154815,
+        "archive": {
+          "memberPath": "mid/0/45/QmaTAntN6uwoDZANu6RaRJNpzsuptrEJxyBrpFRattSD2z.mid",
+          "metadataDownloadUrl": "https://zenodo.org/records/15571083/files/metadata.tar.gz?download=1",
+          "metadataMemberPath": "metadata/2/4836123.json",
+          "metadataSha256": "68611b484bb76345faf947a1ea2d63b030cc3ef3fb1727f56cf62b47ba785738",
+          "licenseConflict": true,
+          "licenseConflictReview": {
+            "resolution": "explicit-cc0-field",
+            "copyrightText": "OpenScore (CC0)",
+            "reviewedAt": "2026-09-09T08:21:50+00:00",
+            "reason": "The nonempty copyright field explicitly declares CC0; it does not contradict the individual score’s CC0 grant.",
+            "evidenceArchiveId": "pdmx-openmusic-mirror-1abcc481",
+            "sourceFilename": "QmaTAntN6uwoDZANu6RaRJNpzsuptrEJxyBrpFRattSD2z.mscz",
+            "dataMemberPath": "PDMX/data/a/T/QmaTAntN6uwoDZANu6RaRJNpzsuptrEJxyBrpFRattSD2z.json",
+            "dataSha256": "916f14c2b98ef3c30d92fd1bac407fdc37c7e33447a782918c577e72ba1629cb",
+            "metadataMemberPath": "PDMX/metadata/2/4836123.json",
+            "metadataSha256": "68611b484bb76345faf947a1ea2d63b030cc3ef3fb1727f56cf62b47ba785738",
+            "metadataBytesMatch": true
+          }
+        },
+        "editionCredits": "Transcribed by violin-altair",
+        "sourceEdition": "Movement I cites IMSLP #96, which currently returns No Results. The exact historical printed edition could not be recovered from that link. The downloaded edition has matching archived and internal CC0 declarations; the fourth movement uses the historical German choral text.",
+        "evidenceFile": "evidence/pdmx-v9.json",
+        "liveSourceCheckedAt": "2026-09-09T08:21:50+00:00",
+        "liveSourceStatus": "CC0 confirmed",
+        "liveLicenseCheckedAt": "2026-09-09T08:21:50+00:00"
+      }
+    },
+    {
+      "id": "praeger-adagio-religioso",
+      "title": "Adagio religioso",
+      "composer": "Ferdinand Praeger",
+      "categories": [
+        "classical piano"
+      ],
+      "description": "Piano solo; transcription of Praeger’s manuscript.",
+      "file": "praeger-adagio-religioso.mid",
+      "provenance": {
+        "provider": "IMSLP / Hugging Face archive",
+        "sourceUrl": "https://imslp.org/wiki/Adagio_religioso_(Praeger,_Ferdinand)",
+        "revisionUrl": "https://imslp.org/index.php?title=Adagio+religioso+%28Praeger%2C+Ferdinand%29&oldid=2615837",
+        "sourceFilename": "PMLP593682-adagioreligiosopraegertrans.mid",
+        "contributor": "Isaiah Lord Edward Harden",
+        "license": "Public Domain",
+        "licenseUrl": "https://imslp.org/wiki/IMSLP:Licensing_Policy",
+        "licenseEvidence": "Copyright=Public Domain",
+        "licenseScope": "The exact synthesized/MIDI block names this file and applies the stated license to the contributor’s MIDI edition. The work page’s footer and other editions are not used as its license.",
+        "sourceEdition": "19th-century autograph; Harden’s MIDI is explicitly Public Domain and his companion typeset score is CC0.",
+        "retrievedAt": "2026-09-09T06:11:53+00:00",
+        "changes": "None; original MIDI bytes.",
+        "publishedSha1": "fcf7816300b0ae264ab98a5fd54f8ebaef5ceebe",
+        "sourceFileTimestamp": "2018-06-14T01:42:43Z",
+        "sourcePageSha256": "9449395c2eac25e4421df0439ff1db43d465a32742a723398c399706eda70b87",
+        "evidenceFile": "evidence/imslp-editions.json",
+        "downloadUrl": "https://huggingface.co/datasets/TiMauzi/imslp-midi-cc0-1.0/resolve/703e983510885d9833dd1c534900e0eb258b69af/data/train-00000-of-00001.parquet",
+        "originalDownloadUrl": "https://imslp.org/images/d/d4/PMLP593682-adagioreligiosopraegertrans.mid",
+        "archiveFile": "train-00000-of-00001.parquet",
+        "archiveRow": 661,
+        "archiveField": "midi (raw binary)",
+        "archiveSha256": "548d312b7781703ca8533e04300fa0bf028aab67914e21b92d853a89a899106e",
+        "archiveRevision": "703e983510885d9833dd1c534900e0eb258b69af",
+        "downloadMethod": "Unchanged raw MIDI bytes extracted from the named Parquet row; verified against IMSLP imageinfo. The dataset’s blanket CC0 label was not relied upon.",
+        "bytes": 5770,
+        "sha256": "d3adebc859ffb671cf0a12cf9bb6ee383e84f35d3b40380e0ac8cf6ea735d390"
+      }
+    },
+    {
+      "id": "praeger-capriccio-a",
+      "title": "Capriccio in A major",
+      "composer": "Ferdinand Praeger",
+      "categories": [
+        "classical piano"
+      ],
+      "description": "Piano solo; transcription from the manuscript, with editorial guesses where the handwriting is unclear.",
+      "file": "praeger-capriccio-a.mid",
+      "provenance": {
+        "provider": "IMSLP / Hugging Face archive",
+        "sourceUrl": "https://imslp.org/wiki/Capriccio_in_A_major_(Praeger,_Ferdinand)",
+        "revisionUrl": "https://imslp.org/index.php?title=Capriccio+in+A+major+%28Praeger%2C+Ferdinand%29&oldid=2617589",
+        "sourceFilename": "PMLP596323-praegercappricioinatrans.mid",
+        "contributor": "Isaiah Lord Edward Harden",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "licenseEvidence": "Copyright=Creative Commons Zero 1.0",
+        "licenseScope": "The exact synthesized/MIDI block names this file and applies the stated license to the contributor’s MIDI edition. The work page’s footer and other editions are not used as its license.",
+        "sourceEdition": "19th-century autograph in the SUNY Buffalo collection; Harden’s score and MIDI are CC0.",
+        "retrievedAt": "2026-09-09T06:11:53+00:00",
+        "changes": "None; original MIDI bytes.",
+        "publishedSha1": "377a94f45174da9545e337ab8f974a3b82894a8d",
+        "sourceFileTimestamp": "2018-06-16T08:44:44Z",
+        "sourcePageSha256": "1abb20dd77dd2c756f3043140f77d1ae382c24df0d416bd81ebb84e9da1b079f",
+        "evidenceFile": "evidence/imslp-editions.json",
+        "downloadUrl": "https://huggingface.co/datasets/TiMauzi/imslp-midi-cc0-1.0/resolve/703e983510885d9833dd1c534900e0eb258b69af/data/train-00000-of-00001.parquet",
+        "originalDownloadUrl": "https://imslp.org/images/b/b7/PMLP596323-praegercappricioinatrans.mid",
+        "archiveFile": "train-00000-of-00001.parquet",
+        "archiveRow": 531,
+        "archiveField": "midi (raw binary)",
+        "archiveSha256": "548d312b7781703ca8533e04300fa0bf028aab67914e21b92d853a89a899106e",
+        "archiveRevision": "703e983510885d9833dd1c534900e0eb258b69af",
+        "downloadMethod": "Unchanged raw MIDI bytes extracted from the named Parquet row; verified against IMSLP imageinfo. The dataset’s blanket CC0 label was not relied upon.",
+        "bytes": 18290,
+        "sha256": "c1c0c9e0f6310aca759f7f6a218cc3d36f3c323b3085a4cab2b2cc28a905d25a"
+      }
+    },
+    {
+      "id": "rathgeber-14-18",
+      "title": "Holocaustoma ecclesiasticum, Op. 14 — No. 18, De S. P. Benedicto",
+      "composer": "Valentin Rathgeber",
+      "categories": [
+        "classical orchestra"
+      ],
+      "description": "Baroque sacred ensemble movement for voices, strings and continuo, with brass in parts of the collection; Marco Mulzer’s score rendering, played with piano sound.",
+      "file": "rathgeber-14-18.mid",
+      "provenance": {
+        "provider": "IMSLP",
+        "sourceUrl": "https://imslp.org/wiki/Holocaustoma_ecclesiaticum,_Part_I,_Op.14_(Rathgeber,_Valentin)",
+        "revisionUrl": "https://imslp.org/index.php?title=Holocaustoma+ecclesiaticum%2C+Part+I%2C+Op.14+%28Rathgeber%2C+Valentin%29&oldid=4792909",
+        "sourceFilename": "PMLP1638567-Rathgeber_op.14,18_De_S._P._Benedicto_Partitur.mid",
+        "contributor": "Marco Mulzer (Amadee1981)",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "licenseEvidence": "Copyright=Creative Commons Zero 1.0 (exact MIDI block and companion edition).",
+        "licenseScope": "The grant covers the named MIDI edition and its creator’s engraved score and editable source; it is not inferred from the old composition or site footer.",
+        "sourceEdition": "Marco Mulzer’s 2026 engraved score, editable Capella files, and MIDI are explicitly CC0. The score identifies Rathgeber (1682–1750), Op. 14, 1734. Companion score and all editable files checked for conflicting credit/license claims; none found. Latin liturgical text is part of the historical work.",
+        "retrievedAt": "2026-09-09T07:22:24+00:00",
+        "changes": "None; original downloaded MIDI bytes.",
+        "downloadUrl": "https://vmirror.imslp.org/files/imglnks/usimg/7/75/IMSLP1055209-PMLP1638567-Rathgeber_op.14,18_De_S._P._Benedicto_Partitur.mid",
+        "downloadMethod": "Original IMSLP public mirror; bytes verified against IMSLP imageinfo.",
+        "publishedSha1": "aa68302976287152bc62c4e5e9b17e536569964e",
+        "sourceFileTimestamp": "2026-08-28T08:01:19Z",
+        "sha256": "afc1ac3de407d0a064587b5723ec3e9490205cc42198769382d1ca2135166b48",
+        "bytes": 91307,
+        "sourcePageSha256": "46f8cbbf96eaaf584c892ca77978179aad719f4395a7889f33877b3f0366bcd1",
+        "evidenceFile": "evidence/imslp-editions.json"
+      }
+    },
+    {
+      "id": "tinsagu-nu-hana",
+      "title": "Tinsagu nu Hana — excerpt",
+      "composer": "Traditional Okinawan",
+      "categories": [
+        "nursery rhyme"
+      ],
+      "description": "Okinawan children’s song, The Balsam Flowers; short MIDI excerpt by Kogejoe.",
+      "file": "tinsagu-nu-hana.mid",
+      "provenance": {
+        "provider": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tinsagu_nu_Hana.mid",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?title=File%3ATinsagu+nu+Hana.mid&oldid=872308900",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Tinsagu_nu_Hana.mid?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "retrievedAt": "2026-09-09T07:22:44+00:00",
+        "contributor": "Kogejoe",
+        "license": "Public Domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+        "licenseEvidence": "I, the copyright holder of this work, release this work into the public domain.",
+        "licenseScope": "The MIDI file page identifies the contributor’s own transcription or arrangement and applies the named contributor’s public-domain dedication to that contribution.",
+        "changes": "None; original downloaded bytes.",
+        "sha256": "750d00bf1ff9634186d96b955a9c9557bccbafd9211d51b23069b25989ac1eaf",
+        "bytes": 4829,
+        "categorySourceUrl": "https://www.library.pref.okinawa.jp/notice/docs/63c8c10856f3672abac67fe0480eac7c.pdf"
+      }
+    },
+    {
+      "id": "turner-morceaux-salon",
+      "title": "Morceaux de salon, WoO 1 — 2023 MIDI edition",
+      "composer": "Trayy Turner",
+      "categories": [
+        "classical piano"
+      ],
+      "description": "Contemporary solo-piano collection; composer’s 2023 MIDI, originally published as Op. 5. The later work page lists a revised collection.",
+      "file": "turner-morceaux-salon.mid",
+      "provenance": {
+        "provider": "IMSLP",
+        "sourceUrl": "https://imslp.org/wiki/Morceaux_de_salon,_Op.5_(Turner,_Trayy)",
+        "revisionUrl": "https://imslp.org/index.php?title=Morceaux+de+Salon%2C+WoO+1+%28Turner%2C+Trayy%29&oldid=4348010",
+        "sourceFilename": "PMLP1399005-Morceaux_de_salon_Op.5_(2).mid",
+        "contributor": "Trayy Turner",
+        "license": "Public Domain",
+        "licenseUrl": "https://imslp.org/wiki/IMSLP:Copyright_Made_Simple",
+        "licenseEvidence": "Copyright=Public Domain (dedicated) (MIDI and companion score blocks).",
+        "licenseScope": "The composer explicitly dedicates both the original composition’s score and the identified MIDI edition. No license is inferred from the work-page footer or the age of this contemporary work.",
+        "sourceEdition": "Composer’s own contemporary work: both the New Composition score and exact MIDI block carry Public Domain (dedicated). Companion score and MIDI credits checked; no conflicting retained-rights or third-party arrangement claims found.",
+        "retrievedAt": "2026-09-09T07:05:41+00:00",
+        "changes": "None; original MIDI bytes.",
+        "publishedSha1": "112d5afbadc6a50c437cee2bf2c81d45ea222f70",
+        "sourceFileTimestamp": "2023-12-17T17:09:33Z",
+        "sourcePageSha256": "72cf4d4e59c9fd26782f4aa9eb4f8e349320b6398994c636fbe7bf000d89fd07",
+        "evidenceFile": "evidence/imslp-editions.json",
+        "downloadUrl": "https://vmirror.imslp.org/files/imglnks/usimg/8/8f/IMSLP888789-PMLP1399005-Morceaux_de_salon_Op.5_(2).mid",
+        "downloadMethod": "Original IMSLP public mirror; bytes verified against IMSLP imageinfo.",
+        "sha256": "bc6a0e65f721427f4ce2fd58e0c0a67127b8e6321e1fdbf48562e19cade15409",
+        "bytes": 54524
+      }
+    }
+  ]
+}

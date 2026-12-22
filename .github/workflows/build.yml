@@ -1,8 +1,12 @@
-name: Build
+name: CI
 
 on:
   push:
+  pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -10,8 +14,9 @@ concurrency:
 
 jobs:
   build:
-    name: ${{ matrix.os }} / ${{ matrix.compiler }} / ${{ matrix.static == 'ON' && 'static' || 'shared' }}
+    name: ${{ matrix.os }} / ${{ matrix.compiler }} / ${{ matrix.build_type }} / ${{ matrix.static == 'ON' && 'static' || 'shared' }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -19,35 +24,46 @@ jobs:
           # Windows (MSVC)
           - os: windows-latest
             compiler: msvc
-            static: OFF
+            build_type: Release
+            static: 'OFF'
           - os: windows-latest
             compiler: msvc
-            static: ON
+            build_type: Release
+            static: 'ON'
           # Linux (GCC)
           - os: ubuntu-latest
             compiler: gcc
-            static: OFF
+            build_type: Release
+            static: 'OFF'
           - os: ubuntu-latest
             compiler: gcc
-            static: ON
+            build_type: Release
+            static: 'ON'
           # Linux (Clang)
           - os: ubuntu-latest
             compiler: clang
-            static: OFF
+            build_type: Release
+            static: 'OFF'
+          - os: ubuntu-latest
+            compiler: clang
+            build_type: Release
+            static: 'ON'
           # macOS (AppleClang)
           - os: macos-latest
             compiler: apple-clang
-            static: OFF
+            build_type: Release
+            static: 'OFF'
           - os: macos-latest
             compiler: apple-clang
-            static: ON
+            build_type: Release
+            static: 'ON'
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Use Clang
-        if: matrix.compiler == 'clang' && runner.os == 'Linux'
+      - name: Select Clang
+        if: matrix.compiler == 'clang'
         run: |
           echo "CC=clang" >> "$GITHUB_ENV"
           echo "CXX=clang++" >> "$GITHUB_ENV"
@@ -55,12 +71,46 @@ jobs:
       - name: Configure
         run: >
           cmake -S . -B build
-          -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
           -DWOLF_MIDI_BUILD_TESTS=ON
           -DWOLF_MIDI_BUILD_STATIC=${{ matrix.static }}
 
       - name: Build
-        run: cmake --build build --config Release --parallel
+        run: cmake --build build --config ${{ matrix.build_type }} --parallel
 
       - name: Test
-        run: ctest --test-dir build -C Release --output-on-failure
+        run: ctest --test-dir build -C ${{ matrix.build_type }} --output-on-failure
+
+      - name: Install and verify package
+        run: |
+          cmake --install build --config ${{ matrix.build_type }} --prefix "${{ runner.temp }}/wolf-midi-install"
+          cmake -S tests/package -B build-consumer -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} -DCMAKE_PREFIX_PATH="${{ runner.temp }}/wolf-midi-install"
+          cmake --build build-consumer --config ${{ matrix.build_type }} --parallel
+          ctest --test-dir build-consumer -C ${{ matrix.build_type }} --output-on-failure
+
+  sanitizers:
+    name: ubuntu-latest / gcc / Debug / asan+ubsan / strict-warnings
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure
+        run: >
+          cmake -S . -B build
+          -DCMAKE_BUILD_TYPE=Debug
+          -DWOLF_MIDI_BUILD_TESTS=ON
+          -DWOLF_MIDI_BUILD_STATIC=OFF
+          -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -Werror"
+          -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=address,undefined"
+          -DCMAKE_SHARED_LINKER_FLAGS="-fsanitize=address,undefined"
+
+      - name: Build
+        run: cmake --build build --parallel
+
+      - name: Test
+        env:
+          ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+          UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+        run: ctest --test-dir build --output-on-failure
