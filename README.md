@@ -82,14 +82,14 @@ if (midi.createNote(track, 0, 480, 0, 60, 100, 64) == nullptr || !midi.save("exa
 
 ## File support
 
-- Reading accepts SMF format 0, 1 and 2, PPQ timing, and the SMPTE 24, 25, 29.97-drop and 30 frame rates. Malformed headers, invalid chunk bounds, invalid event encodings and truncated input are rejected; unknown non-track chunks before the declared tracks and bytes after the declared final track are ignored.
+- Reading accepts SMF format 0, 1 and 2, PPQ timing, and the SMPTE 24, 25, 29.97-drop and 30 frame rates. Malformed headers, invalid chunk bounds, invalid event encodings and truncated required data are rejected. Unknown non-track chunks before the declared tracks, bytes after the declared final track, and RIFF padding after the SMF payload are ignored.
 - Writing accepts format 0, 1 and 2 with at least one track. Format 0 must contain exactly one track. PPQ resolution must be in `1..32767`; SMPTE resolution must be in `1..255`.
 - Channel voice messages include NoteOff, NoteOn, KeyPressure, ChannelPressure, ControlChange, ProgramChange and PitchWheel. Running status is decoded on load. A NoteOn with velocity zero is stored as a NoteOff with the default stop velocity `64`.
 - Meta events and SysEx events are stored with raw payload bytes. Unknown meta types and SysEx escape messages survive a load and save round trip. End-of-Track meta events are written automatically for each track and are not stored in the event list.
 
 ## Error handling
 
-- `load` returns `false` for input that fails validation, including unsupported headers, invalid chunk or event structures, truncated data, I/O failures and stream errors, instead of throwing, and leaves the object empty. Exceptions thrown while reading or parsing are caught. The full input stream is buffered in memory before parsing.
+- `load` returns `false` for input that fails validation, including unsupported headers, invalid chunk or event structures, truncated required data, I/O failures and stream errors, instead of throwing, and leaves the object empty. Exceptions thrown while reading or parsing are caught. The full input stream is buffered in memory before parsing.
 - `save` returns `false` when the file model cannot be encoded or the output fails, without throwing. Serialization validates the complete file before writing output.
 - Path-based `save` writes a sibling temporary file and replaces the destination only after the complete file has been written and flushed. A failed serialization or write leaves an existing destination untouched and removes the temporary file.
 - `save(std::ostream &)` validates the model before writing, but a failing stream can still leave a partial prefix in that stream. Callers should treat any `false` return as an incomplete write.
@@ -120,7 +120,7 @@ All event factories return `nullptr` without changing the file when the track id
 
 Use `createTempoEvent` and `createTimeSignatureEvent` when constructing known meta events with validated payloads. Generic meta events preserve their bytes unchanged.
 
-`MidiEvent::setMessage(uint32_t)` decodes one packed channel voice message and clears fields left over from a previous message shape. Status bytes are `0x80..0xEF`, and every used data byte must be in `0x00..0x7F`. An invalid status or data byte resets the event to `Invalid`, clears all message fields and payload data, and preserves tick and track. `message()` packs the channel voice bytes in host memory order with the status byte in the lowest byte, and returns `0` for non-channel or invalid events.
+`MidiEvent::setMessage(uint32_t)` decodes one packed channel voice message and clears fields left over from a previous message shape. Status bytes are `0x80..0xEF`, and every used data byte must be in `0x00..0x7F`. An invalid status or data byte resets the event to `Invalid`, clears all message fields and payload data, and preserves tick and track. `message()` packs the channel voice fields in host memory order with the status byte in the lowest byte and returns `0` for non-channel events. Fields changed directly through setters are not validated before packing.
 
 For TimeSignature meta events, `numerator()` and `denominator()` expose cached values from payload bytes 0 and 1 when created or loaded and representable as `int`. `data()` is authoritative: `setNumerator`, `setDenominator` and `setData` do not synchronize the cached fields.
 

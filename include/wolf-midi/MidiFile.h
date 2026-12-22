@@ -93,7 +93,8 @@ namespace Midi
         inline void setData(const std::vector<char> &data) { fData = data; }
 
         /// Packs a channel voice message in host memory order with the status byte in the lowest
-        /// byte. Returns 0 for non-channel events.
+        /// byte. Returns 0 for non-channel events. Fields changed directly through setters are not
+        /// validated before packing.
         uint32_t message() const;
         /// Decodes one channel voice message and clears fields from the previous message shape.
         /// Invalid status or data bytes reset the event to Invalid, clear all message fields and

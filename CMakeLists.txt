@@ -1,6 +1,6 @@
 # Library project and language standard.
 cmake_minimum_required(VERSION 3.17)
-project(wolf-midi VERSION 1.0.1.0 LANGUAGES CXX)
+project(wolf-midi VERSION 2.0.0.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -95,7 +95,7 @@ if (WOLF_MIDI_INSTALL)
     write_basic_package_version_file(
             "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake"
             VERSION ${PROJECT_VERSION}
-            COMPATIBILITY AnyNewerVersion
+            COMPATIBILITY SameMajorVersion
     )
 
     configure_package_config_file(
