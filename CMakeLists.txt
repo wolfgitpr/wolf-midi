@@ -1,22 +1,16 @@
-# ----------------------------------
-# Project
-# ----------------------------------
+# Library project and language standard.
 cmake_minimum_required(VERSION 3.17)
 project(wolf-midi VERSION 1.0.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# ----------------------------------
-# Build Options
-# ----------------------------------
-option(WOLF_MIDI_BUILD_STATIC "Build static library" OFF)
-option(WOLF_MIDI_BUILD_TESTS "Build test cases" OFF)
-option(WOLF_MIDI_INSTALL "Install library" ON)
+# Public build options.
+option(WOLF_MIDI_BUILD_STATIC "Build a static library instead of a shared library" OFF)
+option(WOLF_MIDI_BUILD_TESTS "Build the test executable and enable CTest" OFF)
+option(WOLF_MIDI_INSTALL "Generate install and CMake package rules" ON)
 
-# ----------------------------------
-# CMake Settings
-# ----------------------------------
+# Keep binaries and libraries in predictable output directories.
 if (NOT DEFINED CMAKE_RUNTIME_OUTPUT_DIRECTORY)
     set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 endif ()
@@ -30,6 +24,7 @@ if (NOT DEFINED CMAKE_ARCHIVE_OUTPUT_DIRECTORY)
 endif ()
 
 if (MSVC)
+    # Disable manifest embedding and use UTF-8 source encoding on MSVC.
     set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} /manifest:no")
     set(CMAKE_MODULE_LINKER_FLAGS "${CMAKE_MODULE_LINKER_FLAGS} /manifest:no")
     set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} /manifest:no")
@@ -44,9 +39,8 @@ if (WOLF_MIDI_INSTALL)
     include(GNUInstallDirs)
     include(CMakePackageConfigHelpers)
 endif ()
-# ----------------------------------
-# Main Project
-# ----------------------------------
+
+# Library target, public alias and optional tests.
 include_directories(include)
 file(GLOB_RECURSE _src include/*.h src/*.h src/*.cpp src/*/*.h src/*/*.cpp)
 
@@ -66,9 +60,7 @@ if (WOLF_MIDI_BUILD_TESTS)
     add_subdirectory(tests)
 endif ()
 
-# ----------------------------------
-# Add platform specific
-# ----------------------------------
+# Windows version resource generated from the project metadata.
 if (WIN32)
     enable_language(RC)
     set(RC_DESCRIPTION "A lightweight MIDI file read-write library.")
@@ -76,17 +68,13 @@ if (WIN32)
     include("cmake/winrc.cmake")
 endif ()
 
-# ----------------------------------
-# link libraries
-# ----------------------------------
+# Include directories for the build tree.
 target_include_directories(${PROJECT_NAME} PRIVATE include src)
 target_include_directories(${PROJECT_NAME} PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
 )
 
-# ----------------------------------
-# install
-# ----------------------------------
+# Install, export and package configuration rules.
 if (WOLF_MIDI_INSTALL)
     target_include_directories(${PROJECT_NAME} PUBLIC
             $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
@@ -103,7 +91,7 @@ if (WOLF_MIDI_INSTALL)
             DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
     )
 
-    # Generate and install package config and version files
+    # Generate package configuration and version files.
     write_basic_package_version_file(
             "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake"
             VERSION ${PROJECT_VERSION}
