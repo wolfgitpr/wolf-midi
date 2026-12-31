@@ -1623,6 +1623,390 @@ namespace
         }
     }
 
+    void testTrackEndTicks(Counters &counters) {
+        std::cout << "=== Track ending ticks and trailing silence ===" << std::endl;
+        const auto byteString = [](const Bytes &data) { return std::string(data.begin(), data.end()); };
+        const auto endTicksAre = [&counters](const Midi::MidiFile &file, const std::vector<int32_t> &expected,
+                                             const std::string &what)
+        {
+            bool matches = file.tracks().size() == expected.size();
+            if (matches) {
+                std::size_t index = 0;
+                for (const int track : file.tracks()) {
+                    if (file.trackEndTick(track) != expected[index++]) {
+                        matches = false;
+                    }
+                }
+            }
+            MidiTest::check(counters, matches, what);
+        };
+
+        const Bytes issueBody = MidiTest::bytes({0x00, 0x90, 0x3C, 0x40, 0x83, 0x60, 0x80, 0x3C, 0x40,
+                                                 0x83, 0x60, 0xFF, 0x2F, 0x00});
+        const Bytes issueFile = MidiTest::smf(0, 480, {issueBody});
+        {
+            Midi::MidiFile midi;
+            const auto loaded = MidiTest::loadBytes(midi, issueFile);
+            MidiTest::check(counters,
+                            loaded.loaded && !loaded.threw && midi.events().size() == 2 &&
+                                midi.trackEndTick(0) == 960,
+                            "loaded trailing silence sets the track ending tick to the EOT tick");
+            const auto saved = MidiTest::saveStream(midi);
+            MidiTest::check(counters, saved.saved && !saved.threw && saved.bytes == byteString(issueFile),
+                            "minimal trailing-silence sample saves with its final delta of 480 ticks");
+            Midi::MidiFile reloaded;
+            const auto roundTrip = saved.saved ? MidiTest::loadStream(reloaded, saved.bytes)
+                                                : MidiTest::LoadOutcome{};
+            MidiTest::check(counters,
+                            roundTrip.loaded && !roundTrip.threw && reloaded.trackEndTick(0) == 960 &&
+                                reloaded.events().size() == 2,
+                            "reloaded trailing silence keeps the track ending tick at 960");
+        }
+        {
+            const Bytes emptyBody = MidiTest::bytes({0x83, 0x60, 0xFF, 0x2F, 0x00});
+            const Bytes emptyFile = MidiTest::smf(0, 480, {emptyBody});
+            Midi::MidiFile midi;
+            const auto loaded = MidiTest::loadBytes(midi, emptyFile);
+            MidiTest::check(counters,
+                            loaded.loaded && midi.events().empty() && midi.trackEndTick(0) == 480,
+                            "a track containing only a delayed EOT exposes its exact length");
+            const auto saved = MidiTest::saveStream(midi);
+            MidiTest::check(counters, saved.saved && saved.bytes == byteString(emptyFile),
+                            "a track containing only a delayed EOT saves the same final delta");
+            Midi::MidiFile reloaded;
+            const auto roundTrip = saved.saved ? MidiTest::loadStream(reloaded, saved.bytes)
+                                                : MidiTest::LoadOutcome{};
+            MidiTest::check(counters,
+                            roundTrip.loaded && reloaded.events().empty() && reloaded.trackEndTick(0) == 480,
+                            "an empty loaded track keeps its delayed ending tick after save and reload");
+        }
+        {
+            const Bytes coincidentBody = MidiTest::bytes({0x00, 0x90, 0x3C, 0x40, 0x83, 0x60, 0x80, 0x3C,
+                                                          0x40, 0x00, 0xFF, 0x2F, 0x00});
+            Midi::MidiFile midi;
+            const auto loaded = MidiTest::loadBytes(midi, MidiTest::smf(0, 480, {coincidentBody}));
+            const auto trackEvents = midi.eventsForTrack(0);
+            Midi::MidiEvent *last = trackEvents.empty() ? nullptr : trackEvents.back();
+            if (last != nullptr) {
+                midi.removeEvent(last);
+                delete last;
+            }
+            MidiTest::check(counters,
+                            loaded.loaded && last != nullptr && midi.events().size() == 1 &&
+                                midi.trackEndTick(0) == 480,
+                            "a loaded EOT tick is retained even when it equals the last event tick");
+            const auto saved = MidiTest::saveStream(midi);
+            Midi::MidiFile reloaded;
+            const auto roundTrip = saved.saved ? MidiTest::loadStream(reloaded, saved.bytes)
+                                                : MidiTest::LoadOutcome{};
+            MidiTest::check(counters,
+                            roundTrip.loaded && reloaded.events().size() == 1 &&
+                                reloaded.trackEndTick(0) == 480,
+                            "removing the last event from a loaded track keeps its original ending tick");
+        }
+        {
+            Bytes conductor;
+            MidiTest::appendVLQ(conductor, 0);
+            MidiTest::append(conductor, {0xFF, 0x51, 0x03, 0x07, 0xA1, 0x20});
+            MidiTest::append(conductor, {0x83, 0x60, 0xFF, 0x2F, 0x00});
+            Bytes second;
+            MidiTest::appendVLQ(second, 0);
+            MidiTest::append(second, {0x90, 0x3C, 0x40});
+            MidiTest::appendVLQ(second, 96);
+            MidiTest::append(second, {0x80, 0x3C, 0x40});
+            MidiTest::appendVLQ(second, 864);
+            MidiTest::append(second, {0xFF, 0x2F, 0x00});
+            Bytes third;
+            MidiTest::appendVLQ(third, 192);
+            MidiTest::append(third, {0x91, 0x40, 0x50});
+            MidiTest::appendVLQ(third, 48);
+            MidiTest::append(third, {0xFF, 0x2F, 0x00});
+            const Bytes file = MidiTest::smf(1, 480, {conductor, second, third});
+            Midi::MidiFile midi;
+            const auto loaded = MidiTest::loadBytes(midi, file);
+            MidiTest::check(counters, loaded.loaded && !loaded.threw && midi.fileFormat() == 1,
+                            "a format 1 file with different track endings loads");
+            endTicksAre(midi, {480, 960, 240}, "format 1 tracks keep independent ending ticks");
+            const auto saved = MidiTest::saveStream(midi);
+            MidiTest::check(counters, saved.saved && saved.bytes == byteString(file),
+                            "format 1 tracks save their distinct ending deltas in order");
+            Midi::MidiFile reloaded;
+            const auto roundTrip = saved.saved ? MidiTest::loadStream(reloaded, saved.bytes)
+                                                : MidiTest::LoadOutcome{};
+            MidiTest::check(counters, roundTrip.loaded, "format 1 ending ticks reload successfully");
+            endTicksAre(reloaded, {480, 960, 240}, "format 1 ending ticks survive save and reload");
+        }
+        {
+            Bytes emptyPattern;
+            MidiTest::appendVLQ(emptyPattern, 120);
+            MidiTest::append(emptyPattern, {0xFF, 0x2F, 0x00});
+            Bytes pattern;
+            MidiTest::appendVLQ(pattern, 0);
+            MidiTest::append(pattern, {0x91, 0x40, 0x50});
+            MidiTest::appendVLQ(pattern, 300);
+            MidiTest::append(pattern, {0x81, 0x40, 0x50});
+            MidiTest::appendVLQ(pattern, 180);
+            MidiTest::append(pattern, {0xFF, 0x2F, 0x00});
+            const Bytes file = MidiTest::smf(2, 96, {emptyPattern, pattern});
+            Midi::MidiFile midi;
+            const auto loaded = MidiTest::loadBytes(midi, file);
+            MidiTest::check(counters, loaded.loaded && !loaded.threw && midi.fileFormat() == 2,
+                            "a format 2 file with an empty pattern and trailing silence loads");
+            endTicksAre(midi, {120, 480}, "format 2 patterns keep independent ending ticks");
+            const auto saved = MidiTest::saveStream(midi);
+            MidiTest::check(counters, saved.saved && saved.bytes == byteString(file),
+                            "format 2 patterns save their exact ending ticks");
+        }
+        {
+            Midi::MidiFile midi;
+            midi.setFileFormat(0);
+            midi.setResolution(480);
+            const int track = midi.createTrack();
+            midi.createNoteOnEvent(track, 0, 0, 60, 64);
+            midi.createNoteOffEvent(track, 480, 0, 60, 64);
+            MidiTest::check(counters, midi.trackEndTick(track) == 480,
+                            "a new track without a requested ending tick defaults to its last event");
+            const auto defaultSaved = MidiTest::saveStream(midi);
+            const Bytes defaultBody = MidiTest::bytes({0x00, 0x90, 0x3C, 0x40, 0x83, 0x60, 0x80, 0x3C, 0x40,
+                                                        0x00, 0xFF, 0x2F, 0x00});
+            const Bytes defaultFile = MidiTest::smf(0, 480, {defaultBody});
+            MidiTest::check(counters, defaultSaved.saved && defaultSaved.bytes == byteString(defaultFile),
+                            "a new track without a requested ending tick keeps the zero-delta EOT output");
+            MidiTest::check(counters, midi.setTrackEndTick(track, 960) && midi.trackEndTick(track) == 960,
+                            "setTrackEndTick extends an existing track beyond its last event");
+            auto *late = midi.createNoteOnEvent(track, 1200, 1, 62, 64);
+            MidiTest::check(counters, late != nullptr && midi.trackEndTick(track) == 1200,
+                            "an event beyond the requested ending tick determines the effective end");
+            const auto withLate = MidiTest::saveStream(midi);
+            Midi::MidiFile lateReloaded;
+            const auto lateRoundTrip = withLate.saved ? MidiTest::loadStream(lateReloaded, withLate.bytes)
+                                                      : MidiTest::LoadOutcome{};
+            MidiTest::check(counters, lateRoundTrip.loaded && lateReloaded.trackEndTick(track) == 1200,
+                            "saving after the requested end is overtaken places EOT after the later event");
+            midi.removeEvent(late);
+            delete late;
+            MidiTest::check(counters, midi.trackEndTick(track) == 960,
+                            "removing a late event reveals the retained requested ending tick");
+            const auto afterRemoval = MidiTest::saveStream(midi);
+            Midi::MidiFile removalReloaded;
+            const auto removalRoundTrip = afterRemoval.saved
+                ? MidiTest::loadStream(removalReloaded, afterRemoval.bytes)
+                : MidiTest::LoadOutcome{};
+            MidiTest::check(counters,
+                            removalRoundTrip.loaded && removalReloaded.trackEndTick(track) == 960 &&
+                                removalReloaded.events().size() == 2,
+                            "saving after removing the late event restores the requested trailing silence");
+            const bool invalidRejected =
+                !midi.setTrackEndTick(99, 1440) && !midi.setTrackEndTick(track, -1) &&
+                midi.trackEndTick(track) == 960 && midi.trackEndTick(99) == 0;
+            MidiTest::check(counters, invalidRejected,
+                            "setTrackEndTick rejects unknown tracks and negative ticks without changing state");
+            MidiTest::check(counters, midi.setTrackEndTick(track, 240) && midi.trackEndTick(track) == 480,
+                            "a requested ending tick earlier than the last event is reported as the last event");
+            const auto earlier = MidiTest::saveStream(midi);
+            Midi::MidiFile earlierReloaded;
+            const auto earlierRoundTrip = earlier.saved ? MidiTest::loadStream(earlierReloaded, earlier.bytes)
+                                                        : MidiTest::LoadOutcome{};
+            MidiTest::check(counters, earlierRoundTrip.loaded && earlierReloaded.trackEndTick(track) == 480,
+                            "a requested ending tick before the last event does not move EOT before that event");
+        }
+        {
+            constexpr uint32_t kMaxDelta = 0x0FFFFFFFU;
+            constexpr int32_t kMaxTrailingEnd = 0x1FFFFFFE;
+            Bytes body;
+            MidiTest::appendVLQ(body, kMaxDelta);
+            MidiTest::append(body, {0x90, 0x3C, 0x40});
+            MidiTest::appendVLQ(body, kMaxDelta);
+            MidiTest::append(body, {0xFF, 0x2F, 0x00});
+            const Bytes file = MidiTest::smf(0, 480, {body});
+            Midi::MidiFile midi;
+            const auto loaded = MidiTest::loadBytes(midi, file);
+            MidiTest::check(counters,
+                            loaded.loaded && !loaded.threw && midi.trackEndTick(0) == kMaxTrailingEnd,
+                            "the maximum four-byte final EOT delta survives loading as an absolute tick");
+            const auto saved = MidiTest::saveStream(midi);
+            MidiTest::check(counters, saved.saved && saved.bytes == byteString(file),
+                            "the maximum four-byte final EOT delta is written back unchanged");
+            Midi::MidiFile reloaded;
+            const auto roundTrip = saved.saved ? MidiTest::loadStream(reloaded, saved.bytes)
+                                                : MidiTest::LoadOutcome{};
+            MidiTest::check(counters, roundTrip.loaded && reloaded.trackEndTick(0) == kMaxTrailingEnd,
+                            "the maximum four-byte trailing silence survives save and reload");
+        }
+        {
+            Midi::MidiFile boundary;
+            boundary.setFileFormat(0);
+            boundary.setResolution(480);
+            boundary.createTrack();
+            boundary.createNoteOnEvent(0, 0, 0, 60, 64);
+            MidiTest::check(counters, boundary.setTrackEndTick(0, 0x0FFFFFFF),
+                            "setTrackEndTick accepts the largest single-VLQ ending offset");
+            const auto saved = MidiTest::saveStream(boundary);
+            Midi::MidiFile reloaded;
+            const auto roundTrip = saved.saved ? MidiTest::loadStream(reloaded, saved.bytes)
+                                                : MidiTest::LoadOutcome{};
+            MidiTest::check(counters, roundTrip.loaded && reloaded.trackEndTick(0) == 0x0FFFFFFF,
+                            "a requested ending offset at the 28-bit VLQ limit saves and reloads");
+
+            Midi::MidiFile tooFar;
+            tooFar.setFileFormat(0);
+            tooFar.setResolution(480);
+            tooFar.createTrack();
+            tooFar.createNoteOnEvent(0, 0, 0, 60, 64);
+            const bool accepted = tooFar.setTrackEndTick(0, 0x10000000);
+            const auto rejected = MidiTest::saveStream(tooFar);
+            MidiTest::check(counters,
+                            accepted && tooFar.trackEndTick(0) == 0x10000000 && !rejected.saved &&
+                                !rejected.threw && rejected.bytes.empty(),
+                            "a requested ending offset above the 28-bit VLQ limit fails stream serialization");
+
+            TempDirectory temp;
+            const std::filesystem::path destination = temp.path / "existing.mid";
+            const std::string sentinel = "keep existing bytes";
+            {
+                std::ofstream out(destination, std::ios::binary | std::ios::trunc);
+                out.write(sentinel.data(), static_cast<std::streamsize>(sentinel.size()));
+            }
+            const bool pathSaved = tooFar.save(destination);
+            const std::string after = byteString(MidiTest::readFile(destination));
+            MidiTest::check(counters, !pathSaved && after == sentinel && std::filesystem::is_regular_file(destination),
+                            "an unencodable requested ending tick leaves an existing destination untouched");
+        }
+        {
+            Midi::MidiFile source;
+            source.setFileFormat(0);
+            source.setResolution(480);
+            const int track = source.createTrack();
+            source.createNoteOnEvent(track, 0, 0, 60, 64);
+            source.createNoteOffEvent(track, 480, 0, 60, 64);
+            MidiTest::check(counters, source.setTrackEndTick(track, 960), "setup: source has a requested ending tick");
+            Midi::MidiFile moved(std::move(source));
+            MidiTest::check(counters,
+                            moved.trackEndTick(track) == 960 && source.trackEndTick(track) == 0 &&
+                                source.tracks().empty(),
+                            "move construction transfers requested ending ticks and leaves the source empty");
+            Midi::MidiFile target;
+            target.setResolution(480);
+            target.createTrack();
+            target.createNoteOnEvent(0, 0, 0, 50, 64);
+            target.setTrackEndTick(0, 120);
+            target = std::move(moved);
+            MidiTest::check(counters,
+                            target.trackEndTick(track) == 960 && moved.trackEndTick(track) == 0 &&
+                                moved.tracks().empty(),
+                            "move assignment replaces ending ticks and leaves the source empty");
+            moved.setResolution(480);
+            const int reusedInMoved = moved.createTrack();
+            moved.setTrackEndTick(reusedInMoved, 240);
+            const auto reusedSaved = MidiTest::saveStream(moved);
+            Midi::MidiFile reusedReloaded;
+            const auto reusedRoundTrip = reusedSaved.saved
+                ? MidiTest::loadStream(reusedReloaded, reusedSaved.bytes)
+                : MidiTest::LoadOutcome{};
+            MidiTest::check(counters,
+                            reusedInMoved == 0 && reusedRoundTrip.loaded &&
+                                reusedReloaded.trackEndTick(reusedInMoved) == 240,
+                            "a moved-from MidiFile can store a new requested ending tick");
+            target.clear();
+            MidiTest::check(counters, target.trackEndTick(track) == 0 && target.tracks().empty(),
+                            "clear removes requested ending ticks");
+            target.setResolution(480);
+            const int freshTrack = target.createTrack();
+            MidiTest::check(counters, target.trackEndTick(freshTrack) == 0,
+                            "a track created after clear starts without a requested ending tick");
+        }
+        {
+            Midi::MidiFile midi;
+            midi.setFileFormat(1);
+            midi.setResolution(480);
+            const int first = midi.createTrack();
+            const int second = midi.createTrack();
+            midi.createNoteOnEvent(first, 0, 0, 60, 64);
+            midi.createNoteOnEvent(second, 240, 1, 62, 64);
+            midi.setTrackEndTick(first, 960);
+            midi.setTrackEndTick(second, 480);
+            midi.removeTrack(second);
+            MidiTest::check(counters,
+                            midi.trackEndTick(second) == 0 && midi.trackEndTick(first) == 960 &&
+                                midi.tracks().size() == 1,
+                            "removeTrack clears only the removed track's ending tick");
+            const int reused = midi.createTrack();
+            MidiTest::check(counters, reused == second && midi.trackEndTick(reused) == 0,
+                            "a reused track identifier does not inherit the removed track's ending tick");
+            const auto saved = MidiTest::saveStream(midi);
+            Midi::MidiFile reloaded;
+            const auto roundTrip = saved.saved ? MidiTest::loadStream(reloaded, saved.bytes)
+                                                : MidiTest::LoadOutcome{};
+            MidiTest::check(counters, roundTrip.loaded, "the file after removing and recreating a track reloads");
+            endTicksAre(reloaded, {960, 0}, "removing and recreating a track preserves the other ending tick");
+        }
+        {
+            Midi::MidiFile midi;
+            midi.setResolution(480);
+            midi.createTrack();
+            auto *stray = new Midi::MidiEvent();
+            stray->setType(Midi::MidiEvent::NoteOn);
+            stray->setTrack(99);
+            stray->setVoice(0);
+            stray->setNote(60);
+            stray->setVelocity(64);
+            midi.addEvent(240, stray);
+            MidiTest::check(counters, midi.trackEndTick(99) == 0,
+                            "trackEndTick reports zero for an unregistered track even when an event carries its id");
+        }
+        {
+            Midi::MidiFile midi;
+            const auto loaded = MidiTest::loadBytes(midi, issueFile);
+            const auto bad = MidiTest::loadStream(midi, "not a midi file");
+            MidiTest::check(counters,
+                            loaded.loaded && !bad.loaded && !bad.threw && midi.tracks().empty() &&
+                                midi.trackEndTick(0) == 0,
+                            "a failed load clears previously loaded ending ticks");
+            midi.setResolution(480);
+            const int track = midi.createTrack();
+            MidiTest::check(counters, track == 0 && midi.trackEndTick(track) == 0,
+                            "a track created after a failed load has no stale ending tick");
+        }
+        {
+            Midi::MidiFile source;
+            source.setFileFormat(0);
+            source.setResolution(480);
+            const int track = source.createTrack();
+            source.createTempoEvent(track, 0, 120.0f);
+            source.createNote(track, 0, 480, 0, 60, 100, 64);
+            source.createNote(track, 0, 240, 1, 62, 100, 64);
+            Midi::MidiFile *split = source.oneTrackPerVoice();
+            MidiTest::check(counters, split != nullptr, "oneTrackPerVoice accepts a format 0 source");
+            if (split != nullptr) {
+                endTicksAre(*split, {0, 480, 240},
+                            "oneTrackPerVoice without a requested source end keeps per-track defaults");
+                const auto saved = MidiTest::saveStream(*split);
+                Midi::MidiFile reloaded;
+                const auto roundTrip = saved.saved ? MidiTest::loadStream(reloaded, saved.bytes)
+                                                    : MidiTest::LoadOutcome{};
+                MidiTest::check(counters, roundTrip.loaded, "the default split file reloads");
+                endTicksAre(reloaded, {0, 480, 240},
+                            "oneTrackPerVoice without a requested source end preserves old track lengths");
+                delete split;
+            }
+            source.setTrackEndTick(track, 960);
+            Midi::MidiFile *ended = source.oneTrackPerVoice();
+            MidiTest::check(counters, ended != nullptr, "oneTrackPerVoice accepts a source with an ending tick");
+            if (ended != nullptr) {
+                endTicksAre(*ended, {960, 960, 960},
+                            "oneTrackPerVoice gives every output track the source's effective end");
+                const auto saved = MidiTest::saveStream(*ended);
+                Midi::MidiFile reloaded;
+                const auto roundTrip = saved.saved ? MidiTest::loadStream(reloaded, saved.bytes)
+                                                    : MidiTest::LoadOutcome{};
+                MidiTest::check(counters, roundTrip.loaded, "the split file with inherited endings reloads");
+                endTicksAre(reloaded, {960, 960, 960},
+                            "oneTrackPerVoice output tracks save and reload their inherited endings");
+                delete ended;
+            }
+        }
+    }
+
     void testEventFactoryValidation(Counters &counters) {
         std::cout << "=== Event factory validation ===" << std::endl;
         const auto makeFile = []
@@ -1781,7 +2165,7 @@ namespace
     }
 } // namespace
 
-void runSyntheticTests(MidiTest::Counters &counters) {
+    void runSyntheticTests(MidiTest::Counters &counters) {
     testMessagePacking(counters);
     testTempoAndTimeSignatureCreation(counters);
     testFileHeadersAndChunks(counters);
@@ -1790,7 +2174,8 @@ void runSyntheticTests(MidiTest::Counters &counters) {
     testMalformedInputs(counters);
     testContainerBoundsAndMutationRobustness(counters);
     testStreamStateAndFileSafety(counters);
-    testTimeConversion(counters);
-    testEventManagement(counters);
-    testEventFactoryValidation(counters);
+        testTimeConversion(counters);
+        testEventManagement(counters);
+        testTrackEndTicks(counters);
+        testEventFactoryValidation(counters);
 }

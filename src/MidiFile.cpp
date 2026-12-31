@@ -218,6 +218,7 @@ namespace Midi
         fEvents.splice(fEvents.end(), other.fEvents);
         fTempoEvents.splice(fTempoEvents.end(), other.fTempoEvents);
         fTracks.splice(fTracks.end(), other.fTracks);
+        fTrackEndTicks.swap(other.fTrackEndTicks);
         fDivType = other.fDivType;
         fResolution = other.fResolution;
         fFileFormat = other.fFileFormat;
@@ -233,6 +234,7 @@ namespace Midi
         fEvents.splice(fEvents.end(), other.fEvents);
         fTempoEvents.splice(fTempoEvents.end(), other.fTempoEvents);
         fTracks.splice(fTracks.end(), other.fTracks);
+        fTrackEndTicks.swap(other.fTrackEndTicks);
         fDivType = other.fDivType;
         fResolution = other.fResolution;
         fFileFormat = other.fFileFormat;
@@ -247,6 +249,7 @@ namespace Midi
         fEvents.clear();
         fTempoEvents.clear();
         fTracks.clear();
+        fTrackEndTicks.clear();
         fDivType = PPQ;
         fResolution = 0;
         fFileFormat = 1;
@@ -267,6 +270,14 @@ namespace Midi
         ret->setFileFormat(1);
 
         std::map<int, int> tracks; // voice -> track
+        bool hasRequestedEnd = false;
+        int32_t inheritedEnd = 0;
+        for (const int track : fTracks) {
+            if (fTrackEndTicks.find(track) != fTrackEndTicks.end()) {
+                hasRequestedEnd = true;
+                inheritedEnd = std::max(inheritedEnd, trackEndTick(track));
+            }
+        }
 
         ret->createTrack(); // Track 0
         // Defer ordering until every cloned event has its final track and tick.
@@ -299,6 +310,11 @@ namespace Midi
 
         if (hasTrackName && ret->fTracks.size() == 1) {
             ret->createTrack();
+        }
+        if (hasRequestedEnd) {
+            for (const int track : ret->fTracks) {
+                ret->fTrackEndTicks[track] = inheritedEnd;
+            }
         }
         ret->fDisableSort = false;
         ret->sort();
@@ -412,15 +428,33 @@ namespace Midi
             }
         }
         fTracks.erase(std::find(fTracks.begin(), fTracks.end(), track));
+        fTrackEndTicks.erase(track);
     }
 
-    int32_t MidiFile::trackEndTick(const int track) {
+    bool MidiFile::setTrackEndTick(const int track, const int32_t tick) {
+        if (!acceptsNewEvent(track, tick)) {
+            return false;
+        }
+        fTrackEndTicks[track] = tick;
+        return true;
+    }
+
+    int32_t MidiFile::trackEndTick(const int track) const {
+        if (std::find(fTracks.begin(), fTracks.end(), track) == fTracks.end()) {
+            return 0;
+        }
+        int32_t endTick = 0;
         for (auto it = fEvents.rbegin(); it != fEvents.rend(); ++it) {
             if (const auto *e = *it; e->track() == track) {
-                return e->tick();
+                endTick = e->tick();
+                break;
             }
         }
-        return 0;
+        const auto requested = fTrackEndTicks.find(track);
+        if (requested != fTrackEndTicks.end() && requested->second > endTick) {
+            endTick = requested->second;
+        }
+        return endTick;
     }
 
     MidiEvent *MidiFile::createNote(const int track, const int32_t start_tick, const int32_t end_tick, const int voice,
@@ -990,6 +1024,7 @@ namespace Midi
                         if (length != 0) {
                             return false;
                         }
+                        file.setTrackEndTick(track, tick);
                         ended = true;
                         break;
                     }
@@ -1264,8 +1299,11 @@ namespace Midi
                     }
                     previousTick = tick;
                 }
-                // Finish the chunk with a zero-delta End-of-Track meta event.
-                if (!appendVLQ(body, 0) || !appendRaw(body, "\xFF\x2F\x00", 3) ||
+                // End the track at the later of its requested end and its last event.
+                const int32_t endTick = file.trackEndTick(track);
+                if (endTick < previousTick ||
+                    !appendVLQ(body, static_cast<uint32_t>(endTick) - static_cast<uint32_t>(previousTick)) ||
+                    !appendRaw(body, "\xFF\x2F\x00", 3) ||
                     body.size() > 0xFFFFFFFFULL || !appendRaw(result, "MTrk", 4) ||
                     !appendU32(result, static_cast<uint32_t>(body.size())) || !appendRaw(result, body.data(), body.size())) {
                     return false;

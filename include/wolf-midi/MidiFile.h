@@ -9,6 +9,7 @@
 #include <filesystem>
 #include <iosfwd>
 #include <list>
+#include <map>
 #include <vector>
 
 #include <wolf-midi/MidiGlobal.h>
@@ -184,10 +185,17 @@ namespace Midi
 
         /// Appends a new, unused track identifier and returns it.
         int createTrack();
-        /// Removes the track identifier and deletes all events assigned to that track.
+        /// Removes the track identifier, deletes all events assigned to that track and clears its
+        /// requested ending tick.
         void removeTrack(int track);
-        /// Returns the last event tick assigned to track, or 0 when the track is empty or unknown.
-        int32_t trackEndTick(int track);
+        /// Stores a requested ending tick for an existing track. The effective end is the later of
+        /// this tick and the last event tick. Returns false without changing the file when the
+        /// track is unknown or the tick is negative.
+        bool setTrackEndTick(int track, int32_t tick);
+        /// Returns the effective ending tick: the later of the last event tick and the requested
+        /// ending tick. Returns 0 for an unknown track or for an empty track without a requested
+        /// ending tick.
+        int32_t trackEndTick(int track) const;
         /// Returns a copy of the track identifiers.
         inline std::list<int> tracks() const { return fTracks; }
 
@@ -252,6 +260,7 @@ namespace Midi
         std::list<MidiEvent *> fEvents; ///< Owned events in tick order.
         std::list<MidiEvent *> fTempoEvents; ///< Non-owning view of track-0 Tempo events in tick order.
         std::list<int> fTracks;
+        std::map<int, int32_t> fTrackEndTicks; ///< Requested ending ticks keyed by track identifier.
         DivisionType fDivType = PPQ;
         int fResolution{};
         int fFileFormat{};

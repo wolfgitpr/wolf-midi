@@ -292,6 +292,14 @@ namespace
         MidiTest::checkEqual(counters, static_cast<long long>(reloaded.tracks().size()),
                              static_cast<long long>(midi.tracks().size()),
                              label + ": rebuilt file keeps its track count");
+        bool endingTicksPreserved = true;
+        for (const int track : midi.tracks()) {
+            if (reloaded.trackEndTick(track) != midi.trackEndTick(track)) {
+                endingTicksPreserved = false;
+            }
+        }
+        MidiTest::check(counters, endingTicksPreserved,
+                        label + ": save and reload preserves every track ending tick");
     }
 } // namespace
 
